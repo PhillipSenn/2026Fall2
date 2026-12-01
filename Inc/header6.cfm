@@ -112,7 +112,11 @@ if (request.jQuery == 'none') {
 param request.navbar = true;
 param request.body = 'bg-1';
 if (findNoCase('phillipsenn.com', cgi.server_name) && structKeyExists(cookie, 'admin')) {
-	request.body = 'bg-subtle-danger'
+	if (findNoCase('bg-1', request.body)) {
+		request.body = replaceNoCase(request.body, 'bg-1', 'bg-subtle-danger')
+	} else if (!findNoCase('bg-subtle-danger', request.body)) {
+		request.body = listAppend(trim(request.body), 'bg-subtle-danger', ' ')
+	}
 }
 writeoutput('</head>' & chr(10))
 writeoutput('<body class="' & request.body & '">')
