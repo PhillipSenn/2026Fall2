@@ -1,7 +1,8 @@
 var map = null
 var countryFeatures = {}
-var selectedName = ''
-var spicesByCountry = {}
+var selectedCountries = {}
+var countryAliases = {}
+var requestSeq = 0
 
 function defaultStyle() {
 	return {
@@ -25,8 +26,8 @@ function selectedStyle() {
 	}
 }
 
-function readSpicesByCountry() {
-	var raw = $('#spices-by-country').text()
+function readCountryAliases() {
+	var raw = $('#country-aliases').text()
 	if (!raw) {
 		return {}
 	}
@@ -37,8 +38,34 @@ function readSpicesByCountry() {
 	}
 }
 
+function mapCountryName(ansname) {
+	var name = String(ansname || '').trim()
+	if (!name) {
+		return ''
+	}
+	if (countryAliases[name]) {
+		name = countryAliases[name]
+	}
+	if (countryFeatures[name]) {
+		return name
+	}
+
+	var matched = ''
+	$.each(countryFeatures, each_feature_name)
+	return matched || name
+
+	function each_feature_name(key, feature) {
+		if (matched) {
+			return
+		}
+		if (feature.getProperty('name') === name || feature.getProperty('geo_name') === name) {
+			matched = key
+		}
+	}
+}
+
 function initMap() {
-	spicesByCountry = readSpicesByCountry()
+	countryAliases = readCountryAliases()
 	map = new google.maps.Map($('#map')[0], {
 		center: { lat: 20, lng: 0 },
 		zoom: 2,
@@ -56,7 +83,8 @@ function initMap() {
 }
 
 function feature_style(feature) {
-	if (feature.getProperty('name') === selectedName) {
+	var name = feature.getProperty('name')
+	if (name && selectedCountries[name]) {
 		return selectedStyle()
 	}
 	return defaultStyle()
@@ -73,9 +101,9 @@ function geojson_done(geojson) {
 	var features = map.data.addGeoJson(geojson)
 	$.each(features, each_feature)
 
-	$('input[name=country]').on('change', country_change)
+	$('input[name=spice]').on('change', spice_change)
 
-	var first = $('input[name=country]').first()
+	var first = $('input[name=spice]').first()
 	if (first.length) {
 		first.prop('checked', true).trigger('change')
 	}
@@ -89,48 +117,170 @@ function each_feature(index, feature) {
 	countryFeatures[name] = feature
 }
 
-function country_change() {
-	highlightCountry(String($(this).val() || '').trim())
+function spice_change() {
+	var qid = String($(this).val() || '').trim()
+	if (!qid) {
+		return
+	}
+	loadSpiceCountries(qid)
 }
 
-function highlightCountry(name) {
-	selectedName = name
-	map.data.setStyle(feature_style)
-	showCountrySpices(name)
+function loadSpiceCountries(qid) {
+	var seq = ++requestSeq
+	$.getJSON('ans.cfm', { qid: qid })
+		.done(ans_done)
+		.fail(ans_fail)
 
-	var feature = countryFeatures[name]
-	if (!feature) {
+	function ans_done(rows) {
+		if (seq !== requestSeq) {
+			return
+		}
+		highlightCountries(rows || [])
+	}
+
+	function ans_fail(xhr, status, error) {
+		if (seq !== requestSeq) {
+			return
+		}
+		caught('ans.cfm')({
+			status: xhr && xhr.status,
+			message: error || status || 'Request failed'
+		})
+	}
+}
+
+function highlightCountries(rows) {
+	selectedCountries = {}
+	var matched = []
+	var unmatched = []
+
+	$.each(rows, each_row)
+	map.data.setStyle(feature_style)
+	showCountryList(matched, unmatched)
+	fitSelectedCountries(matched)
+
+	function each_row(index, row) {
+		var ansname = String(row.ansname || row.ANSNAME || '').trim()
+		var ansdesc = String(row.ansdesc || row.ANSDESC || '').trim()
+		var geoName = mapCountryName(ansname)
+		var item = {
+			ansname: ansname,
+			ansdesc: ansdesc,
+			geoName: geoName
+		}
+		if (geoName && countryFeatures[geoName]) {
+			selectedCountries[geoName] = true
+			matched.push(item)
+		} else {
+			unmatched.push(item)
+		}
+	}
+}
+
+function featureFocusBounds(feature) {
+	var geometry = feature.getGeometry()
+	var best = null
+	var bestScore = -1
+
+	if (geometry.getType() === 'MultiPolygon') {
+		$.each(geometry.getArray(), each_polygon)
+	} else if (geometry.getType() === 'Polygon') {
+		scorePolygon(geometry)
+	}
+
+	if (best) {
+		return best
+	}
+
+	var fallback = new google.maps.LatLngBounds()
+	geometry.forEachLatLng(extend_fallback)
+	return fallback
+
+	function each_polygon(index, polygon) {
+		scorePolygon(polygon)
+	}
+
+	function scorePolygon(polygon) {
+		var ring = polygon.getAt(0)
+		if (!ring) {
+			return
+		}
+		var bounds = new google.maps.LatLngBounds()
+		$.each(ring.getArray(), extend_ring)
+		var sw = bounds.getSouthWest()
+		var ne = bounds.getNorthEast()
+		if (ne.lng() < sw.lng()) {
+			return
+		}
+		var score = (ne.lat() - sw.lat()) * (ne.lng() - sw.lng())
+		if (score > bestScore) {
+			bestScore = score
+			best = bounds
+		}
+
+		function extend_ring(index, latLng) {
+			bounds.extend(latLng)
+		}
+	}
+
+	function extend_fallback(latLng) {
+		fallback.extend(latLng)
+	}
+}
+
+function fitSelectedCountries(matched) {
+	if (!matched.length) {
+		map.setCenter({ lat: 20, lng: 0 })
+		map.setZoom(3)
+		return
+	}
+
+	if (matched.length === 1) {
+		var one = countryFeatures[matched[0].geoName]
+		if (!one) {
+			map.setCenter({ lat: 20, lng: 0 })
+			map.setZoom(3)
+			return
+		}
+		map.setCenter(featureFocusBounds(one).getCenter())
+		map.setZoom(3)
 		return
 	}
 
 	var bounds = new google.maps.LatLngBounds()
-	feature.getGeometry().forEachLatLng(extend_bounds)
+	$.each(matched, each_matched)
 	map.setCenter(bounds.getCenter())
 	map.setZoom(3)
 
-	function extend_bounds(latLng) {
-		bounds.extend(latLng)
+	function each_matched(index, item) {
+		var feature = countryFeatures[item.geoName]
+		if (!feature) {
+			return
+		}
+		var part = featureFocusBounds(feature)
+		bounds.extend(part.getSouthWest())
+		bounds.extend(part.getNorthEast())
 	}
 }
 
-function showCountrySpices(name) {
-	var spices = spicesByCountry[name] || []
-	var heading = name + ' (' + spices.length + ')'
+function showCountryList(matched, unmatched) {
 	var $list = $('#spice-footer-list').empty()
 
-	$('#spice-footer-heading').text(heading)
-	$.each(spices, append_spice)
+	$.each(matched, append_country)
+	$.each(unmatched, append_country)
 
-	function append_spice(index, spice) {
+	function append_country(index, item) {
 		var $item = $('<li></li>')
-		var $link = $('<a></a>')
-			.attr('href', spice.url)
-			.attr('target', '_blank')
-			.attr('rel', 'noopener noreferrer')
-			.text(spice.name)
-		$item.append($link)
-		if (spice.style) {
-			$item.append($('<span class="spice-style"></span>').text(' (' + spice.style + ')'))
+		if (item.ansdesc) {
+			$item.append(
+				$('<a></a>')
+					.attr('href', item.ansdesc)
+					.attr('target', '_blank')
+					.attr('rel', 'noopener noreferrer')
+					.text(item.ansname)
+			)
+		} else {
+			$item.text(item.ansname)
 		}
 		$list.append($item)
 	}

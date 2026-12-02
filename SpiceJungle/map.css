@@ -36,46 +36,42 @@ main.container-fluid {
 	padding: 0.75rem;
 }
 
-.map-layout > .card-footer,
-.map-layout > footer.spice-footer {
-	flex: 0 0 auto;
-	max-height: 28vh;
-	overflow: auto;
-	border-top: 1px solid rgba(0, 0, 0, 0.125);
-	padding: 0.75rem 1rem;
-	background: #fff;
+.spice-sidebar {
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
 }
 
-#spice-footer-heading {
-	font-weight: 600;
-	margin-bottom: 0.5rem;
-}
-
-#spice-footer-list {
-	columns: 3 12rem;
-	column-gap: 1.5rem;
-}
-
-#spice-footer-list li {
-	break-inside: avoid;
-	margin-bottom: 0.25rem;
-}
-
-.spice-style {
-	color: #6c757d;
-	font-size: 0.9em;
-}
-
-.country-list {
+.spice-list {
+	flex: 1;
+	min-height: 0;
 	overflow: auto;
 	border: 1px solid rgba(0, 0, 0, 0.125);
 	border-radius: 0.25rem;
 	padding: 0.5rem;
 	background: #fff;
-	min-height: 0;
 }
 
-.country-option {
+.spice-footer {
+	flex: 0 1 auto;
+	max-height: 40%;
+	overflow: auto;
+	border: 1px solid rgba(0, 0, 0, 0.125);
+	border-radius: 0.25rem;
+	padding: 0.75rem;
+	background: #fff;
+}
+
+#spice-footer-list {
+	padding-left: 1.25rem;
+}
+
+#spice-footer-list li {
+	margin-bottom: 0.25rem;
+}
+
+.spice-option {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
@@ -85,11 +81,11 @@ main.container-fluid {
 	cursor: pointer;
 }
 
-.country-option:hover {
+.spice-option:hover {
 	background: rgba(13, 110, 253, 0.08);
 }
 
-.country-option:has(input:checked) {
+.spice-option:has(input:checked) {
 	background: rgba(13, 110, 253, 0.16);
 	font-weight: 600;
 }

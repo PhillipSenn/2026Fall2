@@ -3,34 +3,35 @@ request.progress.bar = false;
 request.container = 'container-fluid';
 request.title = 'Spice Jungle Origins';
 
-countries = deserializeJSON(fileRead(expandPath('countries.json'), 'utf-8'));
-spicesByCountryJson = fileRead(expandPath('spices-by-country.json'), 'utf-8');
+q = new dbo.proc().exec('q.where_act', form.actid);
+countryAliasesJson = fileRead(expandPath('country-aliases.json'), 'utf-8');
 include '/Inc/header6.cfm';
 </cfscript>
 
 <cfoutput>
 <article class="map-layout">
 	<header class="theme-primary theme-subtle">
-		Spice Jungle countries of origin
+		Spice Jungle origins by spice
 	</header>
 	<section class="map-panel">
-		<form id="country-form" class="country-list" autocomplete="off">
-			<cfloop array="#countries#" index="country">
-				<label class="country-option">
-					<input type="radio" name="country" value="#encodeForHTMLAttribute(country.name)#">
-					<span>#encodeForHTML(country.name)#</span>
-				</label>
-			</cfloop>
-		</form>
+		<aside class="spice-sidebar">
+			<form id="spice-form" class="spice-list" autocomplete="off">
+				<cfloop query="q">
+					<label class="spice-option">
+						<input type="radio" name="spice" value="#qid#">
+						<span>#encodeForHTML(qname)#</span>
+					</label>
+				</cfloop>
+			</form>
+			<footer class="spice-footer">
+				<ol id="spice-footer-list" class="mb-0"></ol>
+			</footer>
+		</aside>
 		<div id="map" aria-label="World map of spice countries of origin"></div>
 	</section>
-	<footer class="spice-footer">
-		<div id="spice-footer-heading">Select a country</div>
-		<ul id="spice-footer-list" class="list-unstyled mb-0"></ul>
-	</footer>
 </article>
 
-<script type="application/json" id="spices-by-country">#spicesByCountryJson#</script>
+<script type="application/json" id="country-aliases">#countryAliasesJson#</script>
 <cfinclude template="../Google/myGoogleKey.cfm">
 <script>
 var googleMapsLoaded = false;
