@@ -385,6 +385,14 @@ from q
 where q_act=@actid
 order by qsort,qid
 go
+create or alter proc q.where_act_qid
+(@actid int
+) as
+select qid,qname,qdesc,qhref,qsort
+from q
+where q_act=@actid
+order by qid
+go
 create or alter proc q.usr_act
 (@id uniqueidentifier
 ,@actid int

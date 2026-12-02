@@ -6,7 +6,7 @@
 -- Zero and negative production values omitted
 -- China composite (351) preferred over mainland/HK/Macao/Taiwan parts
 -- Set @actid before running.
-declare @actid int
+declare @actid int=366
 declare @qid int
 
 insert into q(q_act,qname,qsort) values(@actid,N'Abaca, manila hemp, raw',2024)
@@ -20262,3 +20262,16 @@ insert into ans(ans_q,ansname,anssort) values
 ,(@qid,N'Togo',2501)
 ,(@qid,N'Israel',1375)
 
+select * from q 
+where q_act=366
+order by qid desc
+/*
+exec ans.where_q 31201
+
+select qid,qname,count(*)
+from ans
+join q on ans_q=qid
+where q_act=366
+group by qid,qname
+order by count(*) 
+*/

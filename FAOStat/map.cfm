@@ -3,7 +3,7 @@ request.progress.bar = false;
 request.container = 'container-fluid';
 request.title = 'FAOSTAT Production';
 
-q = new dbo.proc().exec('q.where_act', form.actid)
+q = new dbo.proc().exec('q.where_act_qid', form.actid)
 countryAliasesJson = fileRead(expandPath('country-aliases.json'), 'utf-8')
 include '/Inc/header6.cfm';
 </cfscript>
