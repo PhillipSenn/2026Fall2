@@ -297,7 +297,7 @@ go
 create or alter proc ans.where_q
 (@qid int
 ) as
-select ansid,ansname,ansdesc
+select ansid,ansname,ansdesc,anssort
 	,isnull(correct,0) as correct -- Test/bank.cfm
 from ans
 where ans_q=@qid
