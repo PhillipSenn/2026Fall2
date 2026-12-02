@@ -1,0 +1,691 @@
+{
+  "Albania": [
+    {
+      "name": "Juniper Berries, Whole",
+      "url": "https://www.spicejungle.com/juniper-berries",
+      "style": "Whole, Seeds/Berries"
+    },
+    {
+      "name": "Sage, Dalmatian",
+      "url": "https://www.spicejungle.com/dalmation-sage",
+      "style": "Flakes"
+    },
+    {
+      "name": "Sage, Ground",
+      "url": "https://www.spicejungle.com/ground-sage",
+      "style": "Powder"
+    },
+    {
+      "name": "Savory, Summer (Ground)",
+      "url": "https://www.spicejungle.com/ground-savory",
+      "style": "Powder"
+    },
+    {
+      "name": "Savory, Summer (Whole Leaf)",
+      "url": "https://www.spicejungle.com/summer-savory-whole-leaf",
+      "style": "Whole"
+    }
+  ],
+  "Australia": [
+    {
+      "name": "Poppy Seeds, Blue",
+      "url": "https://www.spicejungle.com/poppy-seeds",
+      "style": "Whole"
+    }
+  ],
+  "Brazil": [
+    {
+      "name": "Cloves (Ground)",
+      "url": "https://www.spicejungle.com/ground-cloves",
+      "style": "Powder"
+    }
+  ],
+  "Canada": [
+    {
+      "name": "Mustard Powder",
+      "url": "https://www.spicejungle.com/mustard-powder",
+      "style": "Powder"
+    },
+    {
+      "name": "Mustard Seeds, Brown",
+      "url": "https://www.spicejungle.com/brown-mustard-seed",
+      "style": "Whole"
+    },
+    {
+      "name": "Mustard Seeds, Yellow",
+      "url": "https://www.spicejungle.com/yellow-mustard-seed",
+      "style": "Whole"
+    }
+  ],
+  "China": [
+    {
+      "name": "Cardamom, Red (Cao Guo)",
+      "url": "https://www.spicejungle.com/red-cardamom-cao-guo",
+      "style": "Seeds/Berries"
+    },
+    {
+      "name": "Celery, Cross-Cut",
+      "url": "https://www.spicejungle.com/cross-cut-celery",
+      "style": "Cross-cut"
+    },
+    {
+      "name": "Chive Powder",
+      "url": "https://www.spicejungle.com/chive-powder",
+      "style": "Powder"
+    },
+    {
+      "name": "Garlic Powder",
+      "url": "https://www.spicejungle.com/garlic-powder",
+      "style": "Powder"
+    },
+    {
+      "name": "Garlic Powder, Roasted",
+      "url": "https://www.spicejungle.com/roasted-garlic-powder",
+      "style": "Powder"
+    },
+    {
+      "name": "Garlic, Granulated",
+      "url": "https://www.spicejungle.com/granulated-garlic",
+      "style": "Granulated"
+    },
+    {
+      "name": "Garlic, Minced",
+      "url": "https://www.spicejungle.com/minced-garlic",
+      "style": "Minced"
+    },
+    {
+      "name": "Ginger, Cracked",
+      "url": "https://www.spicejungle.com/cracked-ginger",
+      "style": "Cracked"
+    },
+    {
+      "name": "Horseradish Powder",
+      "url": "https://www.spicejungle.com/horseradish-powder",
+      "style": "Powder"
+    },
+    {
+      "name": "Onion, Minced",
+      "url": "https://www.spicejungle.com/minced-onion",
+      "style": "Minced"
+    },
+    {
+      "name": "Shallots",
+      "url": "https://www.spicejungle.com/shallots",
+      "style": "Diced"
+    }
+  ],
+  "Ecuador": [
+    {
+      "name": "Ecuadorian Vanilla Beans, Tahitensis",
+      "url": "https://www.spicejungle.com/ecuadorian-vanilla-beans",
+      "style": ""
+    }
+  ],
+  "Egypt": [
+    {
+      "name": "Anise Seed",
+      "url": "https://www.spicejungle.com/anise-seed",
+      "style": "Seeds/Berries"
+    },
+    {
+      "name": "Basil, Dried",
+      "url": "https://www.spicejungle.com/dried-basil",
+      "style": "Crushed"
+    },
+    {
+      "name": "Basil, Ground",
+      "url": "https://www.spicejungle.com/ground-basil",
+      "style": "Powder"
+    },
+    {
+      "name": "Cilantro Flakes, Dried",
+      "url": "https://www.spicejungle.com/dried-cilantro",
+      "style": "Flakes"
+    },
+    {
+      "name": "Dill Weed, Dried",
+      "url": "https://www.spicejungle.com/dill-weed",
+      "style": "Whole"
+    },
+    {
+      "name": "Hibiscus Flowers, Dried",
+      "url": "https://www.spicejungle.com/hibiscus-flowers",
+      "style": "Whole"
+    },
+    {
+      "name": "Hibiscus Powder",
+      "url": "https://www.spicejungle.com/hibiscus-powder",
+      "style": "Powder"
+    },
+    {
+      "name": "Marjoram, Dried",
+      "url": "https://www.spicejungle.com/marjoram",
+      "style": "Whole"
+    },
+    {
+      "name": "Spearmint, Crushed",
+      "url": "https://www.spicejungle.com/spearmint",
+      "style": "Crushed"
+    }
+  ],
+  "France": [
+    {
+      "name": "Tarragon (French)",
+      "url": "https://www.spicejungle.com/tarragon",
+      "style": "Whole"
+    }
+  ],
+  "French Polynesia": [
+    {
+      "name": "Vanilla Beans (Tahitian)",
+      "url": "https://www.spicejungle.com/tahitian-vanilla-beans",
+      "style": "Whole"
+    }
+  ],
+  "Germany": [
+    {
+      "name": "Chive Flakes",
+      "url": "https://www.spicejungle.com/chive-flakes",
+      "style": "Flakes"
+    }
+  ],
+  "Greece": [
+    {
+      "name": "Saffron, Greek (Select)",
+      "url": "https://www.spicejungle.com/greek-saffron",
+      "style": "Threads"
+    }
+  ],
+  "Guatemala": [
+    {
+      "name": "Cardamom Seeds, Decorticated",
+      "url": "https://www.spicejungle.com/decorticated-cardamom",
+      "style": "Seeds/Berries"
+    },
+    {
+      "name": "Cardamom, Ground",
+      "url": "https://www.spicejungle.com/ground-cardamom",
+      "style": "Seeds/Berries"
+    }
+  ],
+  "Hungary": [
+    {
+      "name": "Parsley Flakes",
+      "url": "https://www.spicejungle.com/parsley-flakes",
+      "style": "Powder"
+    }
+  ],
+  "India": [
+    {
+      "name": "Caraway Seeds",
+      "url": "https://www.spicejungle.com/caraway-seed",
+      "style": "Whole"
+    },
+    {
+      "name": "Cardamom Pods, Black",
+      "url": "https://www.spicejungle.com/whole-black-cardamom",
+      "style": "Whole"
+    },
+    {
+      "name": "Cardamom Pods, Green",
+      "url": "https://www.spicejungle.com/green-cardamom-pods",
+      "style": "Whole"
+    },
+    {
+      "name": "Cardamom, Black (Coarse Cut)",
+      "url": "https://www.spicejungle.com/coarse-cut-black-cardamom",
+      "style": "Coarse Cut"
+    },
+    {
+      "name": "Carom Seeds, Ground",
+      "url": "https://www.spicejungle.com/ground-carom-seeds",
+      "style": "Powder"
+    },
+    {
+      "name": "Celery Seed",
+      "url": "https://www.spicejungle.com/celery-seed",
+      "style": "Seeds/Berries"
+    },
+    {
+      "name": "Cinnamon Sticks, 4 Inch",
+      "url": "https://www.spicejungle.com/cinnamon-sticks-4-inch",
+      "style": "Whole"
+    },
+    {
+      "name": "Coriander Powder",
+      "url": "https://www.spicejungle.com/ground-coriander",
+      "style": "Powder"
+    },
+    {
+      "name": "Coriander, Cracked",
+      "url": "https://www.spicejungle.com/cracked-coriander",
+      "style": "Cracked"
+    },
+    {
+      "name": "Cumin Powder",
+      "url": "https://www.spicejungle.com/ground-cumin",
+      "style": "Powder"
+    },
+    {
+      "name": "Cumin Seeds",
+      "url": "https://www.spicejungle.com/cumin-seed",
+      "style": "Whole"
+    },
+    {
+      "name": "Dill Seed, Indian",
+      "url": "https://www.spicejungle.com/indian-dill-seed",
+      "style": "Whole"
+    },
+    {
+      "name": "Fennel Seeds",
+      "url": "https://www.spicejungle.com/fennel-seeds",
+      "style": "Whole"
+    },
+    {
+      "name": "Fennel, Ground",
+      "url": "https://www.spicejungle.com/ground-fennel",
+      "style": "Powder"
+    },
+    {
+      "name": "Fenugreek Leaves, Dried",
+      "url": "https://www.spicejungle.com/fenugreek-leaves",
+      "style": "Whole"
+    },
+    {
+      "name": "Fenugreek Powder",
+      "url": "https://www.spicejungle.com/fenugreek-powder",
+      "style": "Powder"
+    },
+    {
+      "name": "Fenugreek Seeds, Whole",
+      "url": "https://www.spicejungle.com/fenugreek-seeds",
+      "style": "Whole"
+    },
+    {
+      "name": "Galangal, Whole",
+      "url": "https://www.spicejungle.com/galangal-whole",
+      "style": "Whole"
+    },
+    {
+      "name": "Ginger Powder",
+      "url": "https://www.spicejungle.com/ginger-powder",
+      "style": "Powder"
+    },
+    {
+      "name": "Ginger Root, Sliced",
+      "url": "https://www.spicejungle.com/sliced-ginger",
+      "style": "Sliced"
+    },
+    {
+      "name": "Green Mango Powder (Amchoor)",
+      "url": "https://www.spicejungle.com/amchoor-green-mango-powder",
+      "style": "Powder"
+    },
+    {
+      "name": "Indian Vanilla Beans, Organic",
+      "url": "https://www.spicejungle.com/indian-vanilla-beans",
+      "style": "Whole"
+    },
+    {
+      "name": "Lemongrass Powder",
+      "url": "https://www.spicejungle.com/lemongrass-powder",
+      "style": "Powder"
+    },
+    {
+      "name": "Mace, Ground",
+      "url": "https://www.spicejungle.com/ground-mace",
+      "style": "Powder"
+    },
+    {
+      "name": "Mustard Seeds, Black",
+      "url": "https://www.spicejungle.com/black-mustard-seed",
+      "style": "Whole"
+    },
+    {
+      "name": "Nigella Seeds",
+      "url": "https://www.spicejungle.com/nigella-seeds",
+      "style": "Whole, Seeds/Berries"
+    },
+    {
+      "name": "Nutmeg, Ground",
+      "url": "https://www.spicejungle.com/ground-nutmeg",
+      "style": "Powder"
+    },
+    {
+      "name": "Nutmeg, Whole",
+      "url": "https://www.spicejungle.com/whole-nutmeg",
+      "style": "Whole"
+    },
+    {
+      "name": "Onion Powder",
+      "url": "https://www.spicejungle.com/onion-powder",
+      "style": "Powder"
+    },
+    {
+      "name": "Onion Powder (Toasted)",
+      "url": "https://www.spicejungle.com/toasted-onion-powder",
+      "style": "Powder"
+    },
+    {
+      "name": "Poppy Seeds, White",
+      "url": "https://www.spicejungle.com/white-poppy-seeds",
+      "style": "Whole"
+    },
+    {
+      "name": "Sesame Seeds (Toasted)",
+      "url": "https://www.spicejungle.com/toasted-sesame-seeds",
+      "style": "Whole"
+    },
+    {
+      "name": "Sesame Seeds, Black",
+      "url": "https://www.spicejungle.com/black-sesame-seeds",
+      "style": "Whole"
+    },
+    {
+      "name": "Star Anise, Coarse Cut",
+      "url": "https://www.spicejungle.com/coarse-cut-star-anise",
+      "style": "Coarse Cut"
+    },
+    {
+      "name": "Tamarind Powder",
+      "url": "https://www.spicejungle.com/tamarind-powder",
+      "style": "Powder"
+    },
+    {
+      "name": "Turmeric Powder",
+      "url": "https://www.spicejungle.com/turmeric-powder",
+      "style": "Powder"
+    }
+  ],
+  "Indonesia": [
+    {
+      "name": "Cassia Bark (Cinnamon)",
+      "url": "https://www.spicejungle.com/korintje-cinnamon-cassia-bark",
+      "style": "Chips"
+    },
+    {
+      "name": "Cinnamon Sticks, 10 Inch Long",
+      "url": "https://www.spicejungle.com/cinnamon-sticks-10-inch",
+      "style": "Whole"
+    },
+    {
+      "name": "Cinnamon, Korintje (Ground)",
+      "url": "https://www.spicejungle.com/ground-korintje-cinnamon",
+      "style": "Powder"
+    },
+    {
+      "name": "Cloves, Whole (Hand Picked)",
+      "url": "https://www.spicejungle.com/cloves-hand-picked",
+      "style": "Whole"
+    },
+    {
+      "name": "Tahitian (Tahitensis) Vanilla Beans (Indonesia)",
+      "url": "https://www.spicejungle.com/tahitensis-vanilla-beans",
+      "style": "Whole"
+    },
+    {
+      "name": "Vanilla Beans (Indonesian)",
+      "url": "https://www.spicejungle.com/indonesian-vanilla-beans",
+      "style": "Whole"
+    }
+  ],
+  "Iran": [
+    {
+      "name": "Saffron, Iranian (Sargol)",
+      "url": "https://www.spicejungle.com/iranian-sargol-saffron",
+      "style": "Threads"
+    }
+  ],
+  "Madagascar": [
+    {
+      "name": "Ground Vanilla Beans, Madagascar Grade B",
+      "url": "https://www.spicejungle.com/vanilla-beans-madagascar-grade-b",
+      "style": "Powder"
+    },
+    {
+      "name": "Organic Vanilla Beans, Madagascar Bourbon",
+      "url": "https://www.spicejungle.com/organic-vanilla-beans",
+      "style": "Whole"
+    },
+    {
+      "name": "Vanilla Beans (Madagascar), Ground",
+      "url": "https://www.spicejungle.com/vanilla-beans-madagascar-ground",
+      "style": "Powder"
+    },
+    {
+      "name": "Vanilla Beans, Madagascar Bourbon",
+      "url": "https://www.spicejungle.com/madagascar-vanilla-beans",
+      "style": "Whole"
+    },
+    {
+      "name": "Vanilla Powder",
+      "url": "https://www.spicejungle.com/vanilla-powder",
+      "style": "Powder"
+    }
+  ],
+  "Mexico": [
+    {
+      "name": "Allspice Berries, Whole",
+      "url": "https://www.spicejungle.com/allspice-berries",
+      "style": "Whole"
+    },
+    {
+      "name": "Allspice, Ground",
+      "url": "https://www.spicejungle.com/ground-allspice",
+      "style": "Powder"
+    },
+    {
+      "name": "Oregano, Mexican (Greek-Cut)",
+      "url": "https://www.spicejungle.com/mexican-oregano",
+      "style": "Greek-cut"
+    },
+    {
+      "name": "Oregano, Mexican (Ground)",
+      "url": "https://www.spicejungle.com/ground-mexican-oregano",
+      "style": "Powder"
+    },
+    {
+      "name": "Vanilla Beans (Mexican)",
+      "url": "https://www.spicejungle.com/mexican-vanilla-beans",
+      "style": "Whole"
+    }
+  ],
+  "Morocco": [
+    {
+      "name": "Coriander Seed (Extra Bold)",
+      "url": "https://www.spicejungle.com/coriander-seed-extra-bold",
+      "style": "Whole"
+    },
+    {
+      "name": "Rosemary, Ground",
+      "url": "https://www.spicejungle.com/ground-rosemary",
+      "style": "Powder"
+    },
+    {
+      "name": "Thyme, Dried",
+      "url": "https://www.spicejungle.com/french-thyme-dried",
+      "style": "Whole"
+    },
+    {
+      "name": "Thyme, Ground",
+      "url": "https://www.spicejungle.com/thyme-ground",
+      "style": "Powder"
+    }
+  ],
+  "Netherlands": [
+    {
+      "name": "Chervil, Dried",
+      "url": "https://www.spicejungle.com/chervil",
+      "style": "Crushed"
+    }
+  ],
+  "Papua New Guinea": [
+    {
+      "name": "Tahitian (Papua New Guinea) Vanilla Beans",
+      "url": "https://www.spicejungle.com/png-tahitian-vanilla-beans",
+      "style": "Whole"
+    },
+    {
+      "name": "Vanilla Beans (Tahitian), Ground",
+      "url": "https://www.spicejungle.com/vanilla-beans-tahitian-ground",
+      "style": "Powder"
+    }
+  ],
+  "Peru": [
+    {
+      "name": "Annatto Powder",
+      "url": "https://www.spicejungle.com/annatto-powder",
+      "style": "Powder"
+    },
+    {
+      "name": "Annatto Seeds",
+      "url": "https://www.spicejungle.com/annatto-seed",
+      "style": "Whole"
+    },
+    {
+      "name": "Lime Peel, Granulated (Granules)",
+      "url": "https://www.spicejungle.com/granulated-lime-peel",
+      "style": "Granulated"
+    }
+  ],
+  "Samoa": [
+    {
+      "name": "Samoan Vanilla Beans",
+      "url": "https://www.spicejungle.com/samoan-vanilla-beans",
+      "style": "Whole"
+    }
+  ],
+  "Spain": [
+    {
+      "name": "Rosemary, Dried",
+      "url": "https://www.spicejungle.com/dried-rosemary",
+      "style": "Whole"
+    },
+    {
+      "name": "Saffron, Spanish (Superior)",
+      "url": "https://www.spicejungle.com/spanish-saffron",
+      "style": "Threads"
+    }
+  ],
+  "Sri Lanka": [
+    {
+      "name": "Cinnamon, Ceylon",
+      "url": "https://www.spicejungle.com/ceylon-cinnamon-ground",
+      "style": "Powder"
+    }
+  ],
+  "Tanzania": [
+    {
+      "name": "Ground Vanilla Beans, Tanzania",
+      "url": "https://www.spicejungle.com/ground-vanilla-tanzania",
+      "style": "Powder"
+    }
+  ],
+  "Thailand": [
+    {
+      "name": "Makrut Lime Leaves",
+      "url": "https://www.spicejungle.com/kaffir-lime-leaves",
+      "style": "Whole"
+    },
+    {
+      "name": "Makrut Lime Leaves (Ground)",
+      "url": "https://www.spicejungle.com/ground-kaffir-lime-leaves",
+      "style": "Powder"
+    }
+  ],
+  "Tonga": [
+    {
+      "name": "Vanilla Beans (Tongan)",
+      "url": "https://www.spicejungle.com/tonga-vanilla-beans",
+      "style": "Whole"
+    }
+  ],
+  "Türkiye": [
+    {
+      "name": "Bay Leaves, Ground",
+      "url": "https://www.spicejungle.com/ground-bay-leaves",
+      "style": "Powder"
+    },
+    {
+      "name": "Bay Leaves, Whole (Hand Selected)",
+      "url": "https://www.spicejungle.com/bay-leaves",
+      "style": "Whole"
+    },
+    {
+      "name": "Caraway, Ground",
+      "url": "https://www.spicejungle.com/ground-caraway",
+      "style": "Powder"
+    },
+    {
+      "name": "Lemon Peel, Granulated (Granules)",
+      "url": "https://www.spicejungle.com/granulated-lemon-peel",
+      "style": "Granulated"
+    },
+    {
+      "name": "Orange Peel, Dried (Granulated)",
+      "url": "https://www.spicejungle.com/granulated-orange-peel",
+      "style": "Granulated"
+    },
+    {
+      "name": "Oregano, Ground",
+      "url": "https://www.spicejungle.com/ground-oregano",
+      "style": "Powder"
+    },
+    {
+      "name": "Oregano, Mediterranean",
+      "url": "https://www.spicejungle.com/mediterranean-oregano",
+      "style": "Flakes"
+    },
+    {
+      "name": "Sumac Spice",
+      "url": "https://www.spicejungle.com/ground-sumac",
+      "style": "Powder"
+    }
+  ],
+  "Uganda": [
+    {
+      "name": "Vanilla Beans (Ugandan)",
+      "url": "https://www.spicejungle.com/ugandan-vanilla-beans",
+      "style": "Whole"
+    }
+  ],
+  "United States": [
+    {
+      "name": "Dill Pollen",
+      "url": "https://www.spicejungle.com/dill-pollen",
+      "style": "Powder"
+    },
+    {
+      "name": "Fennel Pollen",
+      "url": "https://www.spicejungle.com/fennel-pollen",
+      "style": "Powder"
+    },
+    {
+      "name": "Juniper Berries, Ground",
+      "url": "https://www.spicejungle.com/ground-juniper-berries",
+      "style": "Crushed, Seeds/Berries"
+    },
+    {
+      "name": "Lavender, Dried (Culinary)",
+      "url": "https://www.spicejungle.com/culinary-dried-lavender",
+      "style": "Whole"
+    }
+  ],
+  "Vietnam": [
+    {
+      "name": "Cinnamon, Vietnamese",
+      "url": "https://www.spicejungle.com/ground-saigon-vietnamese-cinnamon",
+      "style": "Powder"
+    },
+    {
+      "name": "Star Anise",
+      "url": "https://www.spicejungle.com/star-anise",
+      "style": "Whole"
+    },
+    {
+      "name": "Star Anise, Ground",
+      "url": "https://www.spicejungle.com/ground-star-anise",
+      "style": "Powder"
+    }
+  ]
+}

@@ -1,22 +1,12 @@
-﻿drop table if exists gallery
+﻿use michelin
+
+drop table if exists gallery
 drop table if exists chef
 drop table if exists restaurant
 drop table if exists region
 drop table if exists country
 drop table if exists city
 
-select * from restaurant
-join cat on cuisine_cat=catid
-select * from gallery
-
-select * from gallery
-join restaurant on gallery_restaurant=restaurantid
-
-select * from region
-select * from country
-select * from city
-select * from cat where catid=387
-select * from cat order by catid desc
 
 
 -- Populate restaurant (+ city/region/country + chef + gallery) from txt/2-3StarRestaurants.txt.
@@ -1196,166 +1186,166 @@ if not exists(select 1 from dbo.city where cityname=N'Zweiflingen')
 if not exists(select 1 from dbo.city where cityname=N'Zwolle')
     insert into dbo.city(cityname) values(N'Zwolle')
 
-if not exists(select 1 from dbo.cat where cat_grp=@price_grp and catname=N'$')
-    insert into dbo.cat(cat_grp,catname) values(@price_grp,N'$')
-if not exists(select 1 from dbo.cat where cat_grp=@price_grp and catname=N'£')
-    insert into dbo.cat(cat_grp,catname) values(@price_grp,N'£')
-if not exists(select 1 from dbo.cat where cat_grp=@price_grp and catname=N'¥')
-    insert into dbo.cat(cat_grp,catname) values(@price_grp,N'¥')
-if not exists(select 1 from dbo.cat where cat_grp=@price_grp and catname=N'PHP')
-    insert into dbo.cat(cat_grp,catname) values(@price_grp,N'PHP')
-if not exists(select 1 from dbo.cat where cat_grp=@price_grp and catname=N'KRW')
-    insert into dbo.cat(cat_grp,catname) values(@price_grp,N'KRW')
-if not exists(select 1 from dbo.cat where cat_grp=@price_grp and catname=N'€')
-    insert into dbo.cat(cat_grp,catname) values(@price_grp,N'€')
-if not exists(select 1 from dbo.cat where cat_grp=@price_grp and catname=N'THB')
-    insert into dbo.cat(cat_grp,catname) values(@price_grp,N'THB')
-if not exists(select 1 from dbo.cat where cat_grp=@price_grp and catname=N'TRY')
-    insert into dbo.cat(cat_grp,catname) values(@price_grp,N'TRY')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Alpine')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Alpine')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'American')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'American')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Asian')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Asian')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Asian Contemporary')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Asian Contemporary')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Asian Influences')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Asian Influences')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Australian Contemporary')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Australian Contemporary')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Beijing Cuisine')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Beijing Cuisine')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'British Contemporary')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'British Contemporary')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Californian')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Californian')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Cantonese')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Cantonese')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Chao Zhou')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Chao Zhou')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Chinese')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Chinese')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Classic Cuisine')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Classic Cuisine')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Classic French')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Classic French')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Contemporary')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Contemporary')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Creative')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Creative')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Creative British')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Creative British')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Creative French')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Creative French')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'European Contemporary')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'European Contemporary')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Filipino')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Filipino')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Fish and Seafood')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Fish and Seafood')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'French')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'French')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'French Contemporary')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'French Contemporary')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Fusion')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Fusion')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'German')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'German')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Huaiyang')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Huaiyang')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Hunanese')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Hunanese')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Indian')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Indian')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Innovative')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Innovative')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'International')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'International')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Italian')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Italian')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Italian Contemporary')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Italian Contemporary')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Japanese')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Japanese')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Japanese Contemporary')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Japanese Contemporary')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Japanese Tempura')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Japanese Tempura')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Korean')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Korean')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Malaysian')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Malaysian')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Mediterranean Cuisine')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Mediterranean Cuisine')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Mexican')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Mexican')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Modern British')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Modern British')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Modern Cuisine')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Modern Cuisine')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Modern French')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Modern French')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Organic')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Organic')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Piedmontese')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Piedmontese')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Scandinavian')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Scandinavian')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Seafood')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Seafood')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Seasonal Cuisine')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Seasonal Cuisine')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Shandong')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Shandong')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Sharing')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Sharing')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Sichuan')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Sichuan')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Singaporean')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Singaporean')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Southern Thai')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Southern Thai')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Spanish Contemporary')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Spanish Contemporary')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Sushi')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Sushi')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Taiwanese contemporary')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Taiwanese contemporary')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Taizhou')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Taizhou')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Tempura')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Tempura')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Thai contemporary')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Thai contemporary')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Traditional British')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Traditional British')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Traditional Cuisine')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Traditional Cuisine')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Turkish')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Turkish')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Tuscan')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Tuscan')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Vegan')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Vegan')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Vegetarian')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Vegetarian')
-if not exists(select 1 from dbo.cat where cat_grp=@cuisine_grp and catname=N'Zhejiang')
-    insert into dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Zhejiang')
-if not exists(select 1 from dbo.cat where cat_grp=@gallery_grp and catname=N'Dessert')
-    insert into dbo.cat(cat_grp,catname) values(@gallery_grp,N'Dessert')
-if not exists(select 1 from dbo.cat where cat_grp=@gallery_grp and catname=N'Exterior')
-    insert into dbo.cat(cat_grp,catname) values(@gallery_grp,N'Exterior')
-if not exists(select 1 from dbo.cat where cat_grp=@gallery_grp and catname=N'Interior')
-    insert into dbo.cat(cat_grp,catname) values(@gallery_grp,N'Interior')
-if not exists(select 1 from dbo.cat where cat_grp=@gallery_grp and catname=N'Main dish')
-    insert into dbo.cat(cat_grp,catname) values(@gallery_grp,N'Main dish')
-if not exists(select 1 from dbo.cat where cat_grp=@gallery_grp and catname=N'Photo')
-    insert into dbo.cat(cat_grp,catname) values(@gallery_grp,N'Photo')
-if not exists(select 1 from dbo.cat where cat_grp=@gallery_grp and catname=N'Starter')
-    insert into dbo.cat(cat_grp,catname) values(@gallery_grp,N'Starter')
-if not exists(select 1 from dbo.cat where cat_grp=@gallery_grp and catname=N'Terrace')
-    insert into dbo.cat(cat_grp,catname) values(@gallery_grp,N'Terrace')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@price_grp and catname=N'$')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@price_grp,N'$')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@price_grp and catname=N'£')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@price_grp,N'£')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@price_grp and catname=N'¥')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@price_grp,N'¥')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@price_grp and catname=N'PHP')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@price_grp,N'PHP')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@price_grp and catname=N'KRW')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@price_grp,N'KRW')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@price_grp and catname=N'€')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@price_grp,N'€')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@price_grp and catname=N'THB')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@price_grp,N'THB')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@price_grp and catname=N'TRY')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@price_grp,N'TRY')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Alpine')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Alpine')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'American')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'American')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Asian')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Asian')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Asian Contemporary')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Asian Contemporary')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Asian Influences')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Asian Influences')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Australian Contemporary')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Australian Contemporary')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Beijing Cuisine')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Beijing Cuisine')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'British Contemporary')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'British Contemporary')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Californian')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Californian')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Cantonese')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Cantonese')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Chao Zhou')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Chao Zhou')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Chinese')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Chinese')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Classic Cuisine')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Classic Cuisine')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Classic French')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Classic French')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Contemporary')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Contemporary')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Creative')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Creative')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Creative British')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Creative British')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Creative French')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Creative French')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'European Contemporary')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'European Contemporary')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Filipino')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Filipino')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Fish and Seafood')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Fish and Seafood')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'French')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'French')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'French Contemporary')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'French Contemporary')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Fusion')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Fusion')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'German')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'German')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Huaiyang')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Huaiyang')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Hunanese')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Hunanese')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Indian')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Indian')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Innovative')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Innovative')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'International')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'International')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Italian')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Italian')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Italian Contemporary')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Italian Contemporary')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Japanese')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Japanese')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Japanese Contemporary')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Japanese Contemporary')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Japanese Tempura')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Japanese Tempura')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Korean')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Korean')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Malaysian')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Malaysian')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Mediterranean Cuisine')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Mediterranean Cuisine')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Mexican')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Mexican')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Modern British')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Modern British')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Modern Cuisine')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Modern Cuisine')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Modern French')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Modern French')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Organic')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Organic')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Piedmontese')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Piedmontese')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Scandinavian')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Scandinavian')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Seafood')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Seafood')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Seasonal Cuisine')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Seasonal Cuisine')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Shandong')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Shandong')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Sharing')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Sharing')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Sichuan')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Sichuan')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Singaporean')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Singaporean')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Southern Thai')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Southern Thai')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Spanish Contemporary')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Spanish Contemporary')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Sushi')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Sushi')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Taiwanese contemporary')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Taiwanese contemporary')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Taizhou')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Taizhou')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Tempura')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Tempura')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Thai contemporary')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Thai contemporary')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Traditional British')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Traditional British')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Traditional Cuisine')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Traditional Cuisine')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Turkish')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Turkish')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Tuscan')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Tuscan')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Vegan')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Vegan')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Vegetarian')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Vegetarian')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=N'Zhejiang')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@cuisine_grp,N'Zhejiang')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@gallery_grp and catname=N'Dessert')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@gallery_grp,N'Dessert')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@gallery_grp and catname=N'Exterior')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@gallery_grp,N'Exterior')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@gallery_grp and catname=N'Interior')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@gallery_grp,N'Interior')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@gallery_grp and catname=N'Main dish')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@gallery_grp,N'Main dish')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@gallery_grp and catname=N'Photo')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@gallery_grp,N'Photo')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@gallery_grp and catname=N'Starter')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@gallery_grp,N'Starter')
+if not exists(select 1 from lr2026Fall2.dbo.cat where cat_grp=@gallery_grp and catname=N'Terrace')
+    insert into lr2026Fall2.dbo.cat(cat_grp,catname) values(@gallery_grp,N'Terrace')
 
 if object_id(N'dbo.restaurant',N'U') is null
 begin
@@ -10178,8 +10168,8 @@ select top (1) @lookup_err =
     + N' country[' + s.countrycode + N']=' + cast(co.n as nvarchar(10))
     + N' (0=missing)'
 from @source s
-outer apply (select count(*) n from dbo.cat where cat_grp=@price_grp and catname=s.currency) p
-outer apply (select count(*) n from dbo.cat where cat_grp=@cuisine_grp and catname=s.cuisine) c
+outer apply (select count(*) n from lr2026Fall2.dbo.cat where cat_grp=@price_grp and catname=s.currency) p
+outer apply (select count(*) n from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=s.cuisine) c
 outer apply (select count(*) n from dbo.city where cityname=s.cityname) ci
 outer apply (select count(*) n from dbo.region where regionname=s.regionname) rg
 outer apply (select count(*) n from dbo.country where countrycode=s.countrycode) co
@@ -10193,7 +10183,7 @@ select top (1) @gallery_err =
     N'gallery_cat[' + g.gallery_catname + N'] count=' + cast(c.n as nvarchar(10))
     + N' href=' + g.restauranthref
 from @gallery_source g
-outer apply (select count(*) n from dbo.cat where cat_grp=@gallery_grp and catname=g.gallery_catname) c
+outer apply (select count(*) n from lr2026Fall2.dbo.cat where cat_grp=@gallery_grp and catname=g.gallery_catname) c
 where c.n=0
 order by g.website_order;
 if @gallery_err is not null
@@ -10203,8 +10193,8 @@ insert into dbo.restaurant
 (restaurantname,restauranthref,stars,restaurant_city,restaurant_region,restaurant_country,price_cat,price,cuisine_cat,restaurant_img,lat,lng)
 select s.restaurantname,s.restauranthref,s.stars,ci.cityid,rg.regionid,co.countryid,p.catid,s.price,c.catid,s.restaurant_img,s.lat,s.lng
 from @source s
-cross apply (select top (1) catid from dbo.cat where cat_grp=@price_grp and catname=s.currency order by catid) p
-cross apply (select top (1) catid from dbo.cat where cat_grp=@cuisine_grp and catname=s.cuisine order by catid) c
+cross apply (select top (1) catid from lr2026Fall2.dbo.cat where cat_grp=@price_grp and catname=s.currency order by catid) p
+cross apply (select top (1) catid from lr2026Fall2.dbo.cat where cat_grp=@cuisine_grp and catname=s.cuisine order by catid) c
 cross apply (select top (1) cityid from dbo.city where cityname=s.cityname order by cityid) ci
 cross apply (select top (1) regionid from dbo.region where regionname=s.regionname order by regionid) rg
 cross apply (select top (1) countryid from dbo.country where countrycode=s.countrycode order by countryid) co
@@ -10215,7 +10205,7 @@ insert into dbo.gallery
 select r.restaurantid,g.gallery_img,c.catid
 from @gallery_source g
 join dbo.restaurant r on r.restauranthref=g.restauranthref
-cross apply (select top (1) catid from dbo.cat where cat_grp=@gallery_grp and catname=g.gallery_catname order by catid) c
+cross apply (select top (1) catid from lr2026Fall2.dbo.cat where cat_grp=@gallery_grp and catname=g.gallery_catname order by catid) c
 order by g.website_order
 
 insert into dbo.chef
@@ -10227,7 +10217,19 @@ order by ch.website_order
 
 commit transaction
 
-select count(*) as restaurants_loaded from dbo.restaurant
-select count(*) as gallery_loaded from dbo.gallery
-select count(*) as chefs_loaded from dbo.chef
+--select count(*) as restaurants_loaded from dbo.restaurant
+--select count(*) as gallery_loaded from dbo.gallery
+--select count(*) as chefs_loaded from dbo.chef
+--select * from restaurant
+--join cat on cuisine_cat=catid
+--select * from gallery
+
+--select * from gallery
+--join restaurant on gallery_restaurant=restaurantid
+
+--select * from region
+--select * from country
+--select * from city
+--select * from cat where catid=387
+--select * from cat order by catid desc
 select stars,count(*) n from dbo.restaurant group by stars order by stars
