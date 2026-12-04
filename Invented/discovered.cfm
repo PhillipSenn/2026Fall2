@@ -108,12 +108,12 @@ answers= new dbo.proc().exec('ans.q_catname',[q.qid,'Possible Answer'])
                   <td>#encodeForHtml(qname)#</td>
                   <td class="text-center">
                      <cfif invQty>
-                        <a href="Discovered.cfm?actid=#url.actid#&ansid=#ansid#" class="#invClass# underline-10 hover:underline-100">#invQty#</a>
+                        <a href="Discovered.cfm?actid=#url.actid#&ansid=#ansid#" class="#invClass# underline-opacity-10 hover:underline-opacity-100">#invQty#</a>
                      </cfif>
                   </td>
                   <td class="text-center">
                      <cfif discQty>
-                        <a href="Discovered.cfm?actid=#url.actid#&ansid=#ansid#" class="#discClass# underline-10 hover:underline-100">#discQty#</a>
+                        <a href="Discovered.cfm?actid=#url.actid#&ansid=#ansid#" class="#discClass# underline-opacity-10 hover:underline-opacity-100">#discQty#</a>
                      </cfif>
                   </td>
                </tr>

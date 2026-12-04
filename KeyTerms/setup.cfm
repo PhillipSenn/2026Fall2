@@ -13,7 +13,7 @@ ans = new dbo.proc().exec('ans.where_q',q.qid)
 
 <cfoutput query="act">
 <style>
-#slideDown figcaption a.hover\:underline-80:hover {
+#slideDown figcaption a.hover\:underline-opacity-80:hover {
 	text-decoration-line: underline;
 }
 </style>
@@ -45,7 +45,7 @@ ans = new dbo.proc().exec('ans.where_q',q.qid)
 						</button>
 						<figcaption>
 							<a target="_blank" href="#fragment#"
-							class="fg-body text-decoration-none hover:underline-80">
+							class="fg-body text-decoration-none hover:underline-opacity-80">
 								#ansname#
 							</a>
 						</figcaption>
