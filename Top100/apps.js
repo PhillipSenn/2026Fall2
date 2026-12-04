@@ -298,5 +298,5 @@ function bootstrap_url() {
 			return scripts[i].src
 		}
 	}
-	return 'https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.js'
+	return 'https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.js'
 }

@@ -5,7 +5,7 @@ if (isDefined('form.actid')) {
 writeOutput('</main>' & chr(10))
 param request.bootstrap = true;
 if (request.bootstrap) {
-	writeoutput('<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.js"></script>' & chr(10))
+	writeoutput('<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.js"></script>' & chr(10))
 }
 param request.jQueryUI = 'none';
 if (request.jQueryUI != 'none') {

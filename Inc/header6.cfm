@@ -34,7 +34,7 @@ if (request.jQueryUI  != 'none') {
 param request.bootstrap = true;
 if (request.bootstrap) {
 	writeoutput('<link	rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap">' & chr(10))
-	writeoutput('<link	rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.css">' & chr(10))
+	writeoutput('<link	rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.css">' & chr(10))
 	writeoutput('<link	rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.css">' & chr(10))
 	fontName = ''
 	fontStack = ''
